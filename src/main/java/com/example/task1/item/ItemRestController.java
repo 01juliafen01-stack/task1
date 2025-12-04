@@ -19,14 +19,13 @@ public class ItemRestController {
     }
 
     @GetMapping("/{id}")
-    public Item getOneItems(@PathVariable String id) {
+    public Item getOneItem(@PathVariable String id) {
         return service.getById(id);
     }
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable String id) {
         service.deleteById(id);
-
     }
 
     @PostMapping
@@ -39,19 +38,18 @@ public class ItemRestController {
         return service.update(item);
     }
 
-    @GetMapping("/user")
-    public String HelloUser() {
+    @GetMapping("/hello/user")
+    public String helloUser() {
         return "Hello User!";
     }
 
     @GetMapping("/admin")
-    public String HelloAdmin() {
+    public String helloAdmin() {
         return "Hello Admin!";
     }
 
     @GetMapping("/unknown")
-    public String HelloUnknown() {
+    public String helloUnknown() {
         return "Hello Unknown!";
     }
-
 }

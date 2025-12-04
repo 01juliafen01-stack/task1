@@ -1,9 +1,7 @@
 package com.example.task1.item;
 
 import lombok.*;
-import org.springframework.data.annotation.Id;
-
-import java.util.Objects;
+        import org.springframework.data.annotation.Id;
 
 @Data
 @Getter
@@ -25,13 +23,15 @@ public class Item {
     }
 
     @Override
-    public boolean equals(Object o) {
+    public final boolean equals(Object o) {
         if (!(o instanceof Item item)) return false;
-        return Objects.equals(getId(), item.getId());
+
+        return getId().equals(item.getId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(getId());
+        return getId().hashCode();
     }
+
 }

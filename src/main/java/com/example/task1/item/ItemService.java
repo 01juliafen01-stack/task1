@@ -10,8 +10,7 @@ import java.util.List;
 @AllArgsConstructor
 public class ItemService {
 
-    private  final ItemRepository repository;
-
+    private final ItemRepository repository;
 
     private List<Item> items;
 
@@ -20,11 +19,12 @@ public class ItemService {
         items.add(new Item("1", "name1", "description"));
         items.add(new Item("2", "name2", "description2"));
         items.add(new Item("3", "name3", "description3"));
+        repository.deleteAll();
         repository.saveAll(items);
     }
 
     public List<Item> getAll() {
-    return repository.findAll();
+        return repository.findAll();
     }
 
 
