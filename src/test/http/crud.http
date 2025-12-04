@@ -1,0 +1,50 @@
+### GET ALL ITEMS
+GET http://localhost:8080/api/v1/items
+
+###
+
+### GET ONE ITEM
+GET http://localhost:8080/api/v1/items/2
+
+###
+
+### DELETE ONE ITEM
+DELETE http://localhost:8080/api/v1/items/3
+
+###
+
+### CREATE ONE ITEM
+POST http://localhost:8080/api/v1/items
+Content-Type: application/json
+
+{
+  "name": "name4",
+  "description": "d4"
+}
+
+###
+
+### UPDATE ONE ITEM
+PUT http://localhost:8080/api/v1/items
+Content-Type: application/json
+
+{
+  "id": "2",
+  "name": "name22",
+  "description": "d22"
+}
+
+###
+
+### GET USER
+GET http://localhost:8080/api/v1/items/user
+###
+
+### GET ADMIN
+GET http://localhost:8080/api/v1/items/admin
+###
+
+### GET UNKNOWN
+GET http://localhost:8080/api/v1/items/unknown
+###
+
