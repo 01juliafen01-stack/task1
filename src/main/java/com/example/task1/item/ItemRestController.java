@@ -1,7 +1,7 @@
 package com.example.task1.item;
 
-
 import lombok.AllArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -38,18 +38,29 @@ public class ItemRestController {
         return service.update(item);
     }
 
-    @GetMapping("/hello/user")
+
+    @GetMapping("/user")
+    @PreAuthorize("hasRole('USER')")
     public String helloUser() {
         return "Hello User!";
     }
 
-    @GetMapping("/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("admin")
     public String helloAdmin() {
         return "Hello Admin!";
     }
 
-    @GetMapping("/unknown")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @GetMapping("unknown")
     public String helloUnknown() {
         return "Hello Unknown!";
     }
+
+    @GetMapping("stranger")
+    public String helloStranger() {
+        return "Hello Stranger!";
+    }
+
+
 }

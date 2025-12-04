@@ -1,13 +1,19 @@
 package com.example.task1.item;
 
+
 import lombok.*;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
 
 @Data
 @Getter
 @Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @ToString
-public class Item extends AuditMetaData{
+@Document
+public class Item extends AuditMetaData {
 
     @Id
     private String id;
@@ -15,12 +21,6 @@ public class Item extends AuditMetaData{
     private String description;
 
     public Item(String name, String description) {
-        this.name = name;
-        this.description = description;
-    }
-
-    public Item(String id, String name, String description) {
-        this.id = id;
         this.name = name;
         this.description = description;
     }
