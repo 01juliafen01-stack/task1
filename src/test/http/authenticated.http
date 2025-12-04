@@ -1,0 +1,39 @@
+### AUTHENTICATED — USER, ADMIN, SUPERADMIN
+
+### GET ALL ITEMS
+GET http://localhost:8080/api/v1/items
+Authorization: Basic user user
+Accept: application/json
+
+### GET ONE ITEM
+GET http://localhost:8080/api/v1/items/1
+Authorization: Basic user user
+Accept: application/json
+
+### CREATE ONE ITEM
+POST http://localhost:8080/api/v1/items
+Authorization: Basic user user
+Content-Type: application/json
+
+{
+  "name": "example",
+  "description": "test"
+}
+
+### UPDATE ONE ITEM
+PUT http://localhost:8080/api/v1/items
+Authorization: Basic user user
+Content-Type: application/json
+
+{
+  "id": "1",
+  "name": "updated",
+  "description": "updated desc"
+}
+
+### DELETE ONE ITEM
+DELETE http://localhost:8080/api/v1/items/1
+Authorization: Basic user user
+Accept: application/json
+
+###

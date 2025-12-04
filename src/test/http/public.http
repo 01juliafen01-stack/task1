@@ -1,0 +1,4 @@
+### PUBLIC
+GET http://localhost:8080/index.html
+Accept: text/html
+###

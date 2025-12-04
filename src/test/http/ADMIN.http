@@ -1,0 +1,6 @@
+### ADMIN
+GET http://localhost:8080/api/v1/items/hello/admin
+Authorization: Basic admin admin
+Accept: application/json
+
+###
